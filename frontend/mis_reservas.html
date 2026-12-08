@@ -1,0 +1,114 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Mis reservas | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="staff-body">
+  <header class="dashboard-topbar">
+    <a class="brand" href="/">Hotel Real de Nueva Valladolid<small>Mi cuenta</small></a>
+    <div><span id="guest-identity"></span><button class="button button-outline" id="logout" type="button">Cerrar sesión</button></div>
+  </header>
+  <main class="admin-page">
+    <section class="dashboard-heading">
+      <div><p class="eyebrow">Mi cuenta de turista</p><h1>Mis reservas y pagos</h1><p class="section-copy">Consulta tus reservas, servicios asociados y pagos registrados.</p></div>
+    </section>
+
+    <section class="inline-form">
+      <h2>¿Planeas otra estadía?</h2>
+      <p class="section-copy">Completa los pasos de reserva y pago en un mismo flujo seguro.</p>
+      <a class="button" href="/reservar_estadia.html">Iniciar nueva reserva</a>
+    </section>
+
+    <section class="dashboard-section">
+      <h2>Historial de reservas</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Reserva</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody id="reservations-table"></tbody>
+      </table></div>
+    </section>
+
+    <section class="dashboard-section" id="detail-section" hidden>
+      <h2>Detalle de la reserva #<span id="detail-id"></span></h2>
+      <div class="inline-form">
+        <h2>Agregar servicio turístico</h2>
+        <form id="add-service-form" class="booking-form">
+          <div class="form-row">
+            <label>Servicio<select name="id_servicio" id="service-select" required></select></label>
+            <label>Cantidad<input name="cantidad" type="number" min="1" max="50" value="1" required></label>
+          </div>
+          <div id="account-transport-details" class="inline-form" hidden>
+            <h3>Detalles del transporte</h3>
+            <label>Origen<input id="account-transport-origin" minlength="3" maxlength="120" placeholder="Ciudad, aeropuerto o dirección"></label>
+            <div class="form-row">
+              <label>Fecha<input id="account-transport-date" type="date"></label>
+              <label>Hora aproximada<input id="account-transport-time" type="time"></label>
+            </div>
+            <label>Tipo de traslado<select id="account-transport-trip"><option value="IDA">Solo ida al hotel</option><option value="IDA_Y_REGRESO">Ida y regreso</option></select></label>
+            <label>Notas (opcional)<textarea id="account-transport-notes" rows="2" maxlength="300"></textarea></label>
+            <p class="form-message">Destino: Hotel Real de Nueva Valladolid, Comayagua.</p>
+          </div>
+          <p id="add-service-message" class="form-message" role="status" aria-live="polite"></p>
+          <button class="button" type="submit">Agregar</button>
+        </form>
+      </div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Servicio</th><th>Categoría</th><th>Cantidad</th><th>Detalle</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody id="services-table"></tbody>
+      </table></div>
+      <div class="report-grid" style="margin-top:16px;">
+        <article><span>Hospedaje</span><strong id="cost-room">L 0.00</strong></article>
+        <article><span>Servicios</span><strong id="cost-services">L 0.00</strong></article>
+        <article><span>Total</span><strong id="cost-total">L 0.00</strong></article>
+        <article><span>Saldo pendiente</span><strong id="cost-pending">L 0.00</strong></article>
+      </div>
+      <h2 style="margin-top:24px;">Pagos registrados</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Fecha</th><th>Monto</th><th>Método</th><th>Estado</th><th>Referencia</th></tr></thead>
+        <tbody id="payments-table"></tbody>
+      </table></div>
+      <form class="inline-form" id="payment-form" style="margin-top:20px" hidden>
+      <h2>Pagar el saldo total simulado</h2>
+      <p class="receipt-note">Se registrará un único pago por el total pendiente de hospedaje y servicios. No se realiza ningún cobro real.</p>
+        <div class="form-row">
+        <label>Total a pagar (HNL)<input id="payment-amount" type="text" readonly></label>
+          <label>Método de pago<select name="metodo_pago" id="payment-method" required>
+            <option value="EFECTIVO">Efectivo</option><option value="TRANSFERENCIA">Transferencia</option>
+            <option value="TARJETA">Tarjeta</option>
+          </select></label>
+          <label id="payment-brand-wrap" hidden>Tipo de tarjeta<select name="tipo_tarjeta" id="payment-type"><option value="CREDITO">Crédito</option><option value="DEBITO">Débito</option></select>Marca<select name="marca_tarjeta" id="payment-brand">
+            <option value="VISA">Visa</option><option value="MASTERCARD">Mastercard</option>
+          </select></label>
+          <label>Referencia (opcional)<input name="referencia" maxlength="100"></label>
+        </div>
+        <p class="transport-message" id="payment-message" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">Pagar total simulado</button>
+      </form>
+      <section class="request-receipt" id="account-payment-receipt" hidden tabindex="-1" aria-live="polite">
+        <p class="eyebrow">Comprobante simulado</p><h2>Pago total registrado</h2>
+        <p class="receipt-code">Referencia <strong id="account-payment-code"></strong></p>
+        <dl class="receipt-details">
+          <div><dt>Reserva</dt><dd id="account-payment-reservation"></dd></div>
+          <div><dt>Origen</dt><dd>Web · cuenta de huésped</dd></div>
+          <div><dt>Método</dt><dd><span id="account-payment-icon"></span> <span id="account-payment-method"></span></dd></div>
+          <div><dt>Pago total</dt><dd id="account-payment-amount"></dd></div>
+          <div><dt>Saldo restante</dt><dd id="account-payment-balance"></dd></div>
+          <div><dt>Estado</dt><dd id="account-payment-status">Registrado · PAGADO</dd></div>
+        </dl>
+        <button class="button" id="account-payment-print" type="button">Imprimir comprobante</button>
+      </section>
+    </section>
+
+    <p id="page-message" class="form-message" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/js/mis_reservas.js"></script>
+</body>
+</html>
+
+

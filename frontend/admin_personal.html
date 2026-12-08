@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Personal | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel" id="credencial" hidden>
+          <div class="panel-head"><div><h2>Credenciales de primer acceso</h2><p>Guarda estos datos y entrégalos al empleado. La contraseña se solicita cambiar al ingresar.</p></div>
+            <button class="btn" type="button" id="credencial-cerrar">Cerrar</button></div>
+          <div class="form-grid">
+            <label>Correo de ingreso<input id="credencial-email" readonly></label>
+            <label>Contraseña temporal<input id="credencial-password" readonly></label>
+          </div>
+        </section>
+        <section class="metrics metrics-three" aria-label="Resumen del personal">
+          <article class="metric"><span>Total personal activo</span><strong id="m-activos">0</strong><small>Empleados en estado activo</small></article>
+          <article class="metric"><span>Acceso al sistema · Recepción</span><strong id="m-acceso">0</strong><small>Cuentas de recepción activas</small></article>
+          <article class="metric"><span>Áreas de servicio</span><strong id="m-operativo">0</strong><small>Personal operativo activo</small></article>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>Personal del hotel</h2><p>Directorio operativo y accesos internos de recepción</p></div>
+            <button class="btn btn-gold" id="btn-nuevo" type="button">+ Registrar personal</button>
+          </div>
+          <div class="toolbar" style="margin-bottom:12px">
+            <input class="grow" id="buscar" type="search" placeholder="Buscar por nombre o documento…" aria-label="Buscar personal por nombre o documento">
+            <select id="filtro-area" aria-label="Filtrar por área">
+              <option value="">Todas las áreas</option><option value="RECEPCION">Recepción</option>
+              <option value="LIMPIEZA">Limpieza</option><option value="RESTAURANTE">Restaurante</option>
+              <option value="SPA">Spa</option><option value="TRANSPORTE">Transporte</option>
+            </select>
+            <select id="filtro-acceso" aria-label="Filtrar por tipo de acceso">
+              <option value="">Todos los tipos de acceso</option><option value="CUENTA">Con acceso al sistema</option><option value="OPERATIVO">Solo operativo</option>
+            </select>
+            <select id="filtro-estado" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option><option value="ACTIVO">Activo</option><option value="INACTIVO">Inactivo</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Empleado / documento</th><th>Área</th><th>Turno</th><th>Contacto</th><th>Acceso al sistema</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="tabla"><tr><td class="empty" colspan="7">Cargando…</td></tr></tbody>
+          </table></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dialogo">
+    <form class="dialog-form" id="form" novalidate>
+      <h2 id="dialogo-titulo">Registrar personal</h2><input type="hidden" id="f-id">
+      <div class="form-grid">
+        <label class="full">Nombre completo<input id="f-nombre" maxlength="150" required></label>
+        <label>Área<select id="f-area" required>
+          <option value="RECEPCION">Recepción</option><option value="LIMPIEZA">Limpieza</option>
+          <option value="RESTAURANTE">Restaurante</option><option value="SPA">Spa</option>
+          <option value="TRANSPORTE">Transporte</option>
+        </select></label>
+        <label>Turno<select id="f-turno" required>
+          <option value="MATUTINO">Matutino</option><option value="VESPERTINO">Vespertino</option>
+          <option value="NOCTURNO">Nocturno</option><option value="ROTATIVO">Rotativo</option>
+        </select></label>
+        <label class="full">Documento / identidad<input id="f-documento" maxlength="50" required></label>
+        <label>Teléfono<input id="f-telefono" type="tel" maxlength="20" required placeholder="+504 9999-9999"></label>
+        <label class="full">Correo de contacto (opcional)<input id="f-email-contacto" type="email" maxlength="100"></label>
+        <div class="full" id="f-acceso-section" hidden style="display:grid;gap:12px">
+          <p class="hint" id="f-acceso-info">Recepción requiere una cuenta propia. Define una contraseña temporal de 12 caracteres o más.</p>
+          <label><span>Correo de ingreso <b style="color:var(--gold)" aria-hidden="true">*</b></span><input id="f-email-sistema" type="email" maxlength="100" autocomplete="email"></label>
+          <label><span>Contraseña temporal / inicial <b id="f-password-mark" style="color:var(--gold)" aria-hidden="true">*</b></span><input id="f-password-temporal" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label>
+        </div>
+        <label class="full" id="f-estado-wrap" hidden>Estado<select id="f-estado"><option value="ACTIVO">Activo</option><option value="INACTIVO">Inactivo</option></select></label>
+      </div>
+      <p class="form-error" id="f-error" role="alert"></p>
+      <div class="form-actions"><button class="btn" type="button" id="f-cancelar">Cancelar</button><button class="btn btn-gold" type="submit">Guardar</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/js/admin_personal.js"></script>
+</body>
+</html>

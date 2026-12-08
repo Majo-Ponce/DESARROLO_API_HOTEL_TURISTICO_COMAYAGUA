@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Galería fotográfica del Hotel Real de Nueva Valladolid en Comayagua, Honduras.">
+  <title>Galería | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar wrap" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="Hotel Real de Nueva Valladolid, inicio">
+        <span class="brand-logo-wrap" style="width:54px;height:54px;">
+          <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+               onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+          <span class="brand-mark brand-logo-fallback">RNV</span>
+        </span>
+        <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/habitaciones.html">Habitaciones</a>
+        <a href="/amenidades.html">Servicios</a>
+        <a href="/restaurante.html">Restaurante</a>
+        <a href="/comayagua.html">Comayagua</a>
+        <a href="/explorar.html">Explorar</a>
+        <a href="/galeria.html">Galería</a>
+        <a href="/nosotros.html">Sobre Nosotros</a>
+        <a href="/contacto.html">Contacto</a>
+        <a href="/cuenta.html">Ingresar</a>
+        <a class="button button-small" href="/reservar.html">Reservar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-inner hero-tall">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="breadcrumb"><a href="/">Inicio</a> / Galería</p>
+        <p class="eyebrow">Un vistazo al hotel y a Comayagua</p>
+        <h1>Galería — Descubre Hotel Real de Nueva Valladolid</h1>
+        <p class="hero-copy">Patios coloniales, habitaciones, gastronomía y el centro histórico de Comayagua.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="gallery-filters" id="gallery-filters">
+          <button type="button" class="active" data-filtro="todas">Todas</button>
+          <button type="button" data-filtro="habitaciones">Habitaciones</button>
+          <button type="button" data-filtro="restaurante">Restaurante</button>
+          <button type="button" data-filtro="amenidades">Servicios</button>
+          <button type="button" data-filtro="comayagua">Comayagua</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+
+          <figure class="gallery-item" data-categoria="habitaciones">
+            <img src="/static/img/habitaciones/habitacion-sencilla.png" alt="Habitación Sencilla del hotel">
+          </figure>
+          <figure class="gallery-item" data-categoria="habitaciones">
+            <img src="/static/img/habitaciones/habitacion-doble.png" alt="Habitación Doble del hotel">
+          </figure>
+          <figure class="gallery-item" data-categoria="habitaciones">
+            <img src="/static/img/habitaciones/habitacion-suite.jpg" alt="Habitación Suite del hotel">
+          </figure>
+          <figure class="gallery-item" data-categoria="habitaciones">
+            <img src="/static/img/habitaciones/habitacion-bano.jpg" alt="Baño de las habitaciones del hotel">
+          </figure>
+
+          <figure class="gallery-item" data-categoria="restaurante">
+            <img src="/static/img/restaurante/comedor-restaurante.jpg" alt="Comedor del restaurante">
+          </figure>
+          <figure class="gallery-item" data-categoria="restaurante">
+            <img src="/static/img/restaurante/plato-principal.jpg" alt="Platillo principal del restaurante">
+          </figure>
+          <figure class="gallery-item" data-categoria="restaurante">
+            <img src="/static/img/galeria/platillo-tipico.jpg" alt="Platillo típico hondureño">
+          </figure>
+          <figure class="gallery-item" data-categoria="restaurante">
+            <img src="/static/img/restaurante/postres.jpg" alt="Postre del restaurante">
+          </figure>
+
+          <figure class="gallery-item" data-categoria="amenidades">
+            <img src="/static/img/galeria/piscina.jpg" alt="Piscina del hotel">
+          </figure>
+          <figure class="gallery-item" data-categoria="amenidades">
+            <img src="/static/img/galeria/piscina-lounge.jpg" alt="Área de piscina y descanso del hotel">
+          </figure>
+          <figure class="gallery-item" data-categoria="amenidades">
+            <img src="/static/img/galeria/amenidades.jpg" alt="Recepción y lobby del hotel">
+          </figure>
+          <figure class="gallery-item" data-categoria="amenidades">
+            <img src="/static/img/galeria/amenidad.jpg" alt="Servicio de transporte y taxis del hotel">
+          </figure>
+
+          <figure class="gallery-item" data-categoria="comayagua">
+            <img src="/static/img/galeria/catedral-comayagua.jpg" alt="Catedral de Comayagua">
+          </figure>
+          <figure class="gallery-item" data-categoria="comayagua">
+            <img src="/static/img/galeria/centro-historico.jpg" alt="Centro histórico de Comayagua">
+          </figure>
+          <figure class="gallery-item" data-categoria="comayagua">
+            <img src="/static/img/galeria/plazuela-colonial.jpg" alt="Plazuela colonial de Comayagua">
+          </figure>
+          <figure class="gallery-item" data-categoria="comayagua">
+            <img src="/static/img/galeria/murales-tradiciones.jpg" alt="Murales y tradiciones de Comayagua">
+          </figure>
+          <figure class="gallery-item" data-categoria="comayagua">
+            <img src="/static/img/galeria/alfombra-semana-santa.jpg" alt="Alfombra de Semana Santa">
+          </figure>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-content"><span>Hotel Real de Nueva Valladolid</span><span>Comayagua, Honduras · <span id="year"></span></span><a href="/cuenta.html">Ingresar</a><a href="/login.html">Acceso del personal</a></div></footer>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module">
+    const filtros = document.querySelectorAll("#gallery-filters button");
+    const items = document.querySelectorAll("#gallery-grid .gallery-item");
+    filtros.forEach((boton) => boton.addEventListener("click", () => {
+      filtros.forEach((b) => b.classList.remove("active"));
+      boton.classList.add("active");
+      const filtro = boton.dataset.filtro;
+      items.forEach((item) => {
+        item.hidden = filtro !== "todas" && item.dataset.categoria !== filtro;
+      });
+    }));
+  </script>
+</body>
+</html>

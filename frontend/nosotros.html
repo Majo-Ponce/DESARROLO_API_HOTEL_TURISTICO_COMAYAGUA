@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Historia del Hotel Real de Nueva Valladolid, hospedaje colonial en el centro histórico de Comayagua, Honduras.">
+  <title>Nosotros | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar wrap" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="Hotel Real de Nueva Valladolid, inicio">
+        <span class="brand-logo-wrap" style="width:54px;height:54px;">
+          <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+               onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+          <span class="brand-mark brand-logo-fallback">RNV</span>
+        </span>
+        <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/habitaciones.html">Habitaciones</a>
+        <a href="/amenidades.html">Servicios</a>
+        <a href="/restaurante.html">Restaurante</a>
+        <a href="/comayagua.html">Comayagua</a>
+        <a href="/explorar.html">Explorar</a>
+        <a href="/galeria.html">Galería</a>
+        <a href="/nosotros.html">Sobre Nosotros</a>
+        <a href="/contacto.html">Contacto</a>
+        <a href="/cuenta.html">Ingresar</a>
+        <a class="button button-small" href="/reservar.html">Reservar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-inner">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="breadcrumb"><a href="/">Inicio</a> / Nosotros</p>
+        <p class="eyebrow">Nuestra historia</p>
+        <h1>Hotel Real de Nueva Valladolid</h1>
+        <p class="hero-copy">Un hogar colonial para quienes visitan Comayagua, nacido del deseo de compartir el patrimonio de esta ciudad patrimonial con cada huésped.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">De la casona al hotel</p><h2>Nuestro recorrido</h2></div>
+          <p>Comayagua fue capital colonial de Honduras; nuestra casa forma parte de ese legado.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>01</span>
+            <div><h3>Una casona del centro histórico</h3><p>La propiedad que hoy ocupa el hotel formó parte de las residencias familiares del centro histórico de Comayagua, con patios interiores y corredores de madera típicos de la arquitectura colonial de la región.</p></div>
+          </div>
+          <div class="timeline-item">
+            <span>02</span>
+            <div><h3>Restauración y apertura</h3><p>Restauramos la casona conservando sus columnas, tejas de barro y fuente central, para abrir sus puertas como Hotel Real de Nueva Valladolid: un espacio donde la historia de la ciudad se vive, no solo se observa.</p></div>
+          </div>
+          <div class="timeline-item">
+            <span>03</span>
+            <div><h3>Hoy</h3><p>Recibimos viajeros que buscan conocer la Catedral, el Museo Regional de Arqueología y los pueblos cercanos, ofreciendo hospedaje, gastronomía local y servicios turísticos pensados para explorar Comayagua con calma.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rooms-section">
+      <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+        <div class="img-placeholder" style="min-height:280px;"><img src="/static/img/equipo-hotel.jpg" alt="Equipo del Hotel Real de Nueva Valladolid"></div>
+        <div>
+          <p class="eyebrow">Nuestro equipo</p>
+          <h2 style="font:500 clamp(28px,3.4vw,40px)/1.2 var(--serif);margin:10px 0 16px;">Las personas detrás del hotel</h2>
+          <p style="color:var(--muted);font-size:13px;line-height:1.9;">Un equipo comayagüense que recibe a cada huésped como si llegara a casa, y que conoce de primera mano los rincones, historias y sabores de la ciudad.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section">
+      <div class="wrap">
+        <p class="eyebrow">Lo que nos distingue</p>
+        <h2>Hospitalidad con identidad propia</h2>
+        <div class="experience-grid">
+          <article><span>01</span><h3>Arquitectura cuidada</h3><p>Conservamos los elementos originales de la casona: columnas de madera, tejas de barro y patios abiertos.</p></article>
+          <article><span>02</span><h3>Equipo local</h3><p>Nuestro personal conoce Comayagua de primera mano y comparte recomendaciones genuinas con cada huésped.</p></article>
+          <article><span>03</span><h3>Puerta de entrada a la ciudad</h3><p>Estamos a pasos del centro histórico, ideal para explorar a pie los principales atractivos patrimoniales.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-content"><span>Hotel Real de Nueva Valladolid</span><span>Comayagua, Honduras · <span id="year"></span></span><a href="/cuenta.html">Ingresar</a><a href="/login.html">Acceso del personal</a></div></footer>
+  <script type="module" src="/js/nav.js"></script>
+</body>
+</html>

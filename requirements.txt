@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+pytest
+httpx
+PyJWT>=2.8,<3

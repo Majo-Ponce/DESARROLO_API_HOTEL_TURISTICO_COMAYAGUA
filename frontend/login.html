@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Acceso del personal | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card" id="login-panel">
+      <span class="brand-logo-wrap">
+        <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid"
+             onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+        <span class="brand-mark brand-logo-fallback">HRNV</span>
+      </span>
+      <p class="auth-eyebrow">Área privada</p>
+      <h1>Bienvenido a Hotel Real de Nueva Valladolid</h1>
+      <p class="auth-subtitle">Ingresa con tu cuenta de administrador o recepción para gestionar el hotel.</p>
+      <form id="staff-login" class="auth-form">
+        <label>Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+        <label class="password-field">Contraseña
+          <input name="password" id="login-password" type="password" autocomplete="current-password" required>
+          <button class="password-toggle" type="button" id="toggle-password" aria-label="Mostrar contraseña">👁</button>
+        </label>
+        <div class="auth-row">
+          <label class="auth-remember"><input type="checkbox" id="remember-me">Recordarme</label>
+          <a class="auth-forgot" href="mailto:recepcion@hotelrealnuevavalladolid.com?subject=Recuperar%20contraseña">¿Olvidó su contraseña?</a>
+        </div>
+        <p id="login-message" class="auth-message" role="status" aria-live="polite"></p>
+        <button class="auth-submit" type="submit">Ingresar</button>
+      </form>
+      <div class="auth-foot">
+        <span>¿Eres turista? <a href="/cuenta.html">Inicia sesión aquí</a></span>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

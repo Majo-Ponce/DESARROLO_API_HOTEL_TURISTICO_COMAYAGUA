@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Reservas | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Gestión de reservas</h2>
+            <button class="btn btn-gold" id="btn-nueva" type="button">+ Nueva reserva</button>
+          </div>
+          <div class="toolbar" style="margin-bottom:12px">
+            <input class="grow" id="buscar" type="search" placeholder="Buscar por ID, huésped, habitación o tipo…" aria-label="Buscar reserva">
+            <select id="filtro-estado" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option value="PENDIENTE">Pendiente</option>
+              <option value="CONFIRMADA">Confirmada</option>
+              <option value="COMPLETADA">Completada</option>
+              <option value="CANCELADA">Cancelada</option>
+            </select>
+            <select id="filtro-origen" aria-label="Filtrar por origen">
+              <option value="">Todos los orígenes</option>
+              <option value="WEB">Web</option>
+              <option value="PRESENCIAL">Presencial</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Pers.</th><th class="num">Total</th><th>Estado</th><th>Origen</th><th>Acciones</th></tr></thead>
+              <tbody id="tabla"><tr><td class="empty" colspan="10">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dialogo">
+    <form class="dialog-form" id="form" novalidate>
+      <h2 id="dialogo-titulo">Nueva reserva</h2>
+      <input type="hidden" id="f-id">
+      <div class="form-grid">
+        <div id="f-huesped-tabs" class="toolbar reservation-tabs full" role="tablist" aria-label="Origen del huésped">
+          <button id="f-tab-huesped-registrado" class="btn btn-gold" type="button" role="tab" aria-controls="f-huesped-existente" data-huesped-modo="registrado" aria-selected="true">Huésped registrado</button>
+          <button id="f-tab-huesped-nuevo" class="btn" type="button" role="tab" aria-controls="f-huesped-nuevo" data-huesped-modo="nuevo" aria-selected="false">Nuevo huésped (Presencial)</button>
+        </div>
+        <input type="hidden" id="f-huesped-modo" value="registrado">
+        <label class="full" id="f-huesped-existente">Hu&eacute;sped<select id="f-huesped" required></select></label>
+        <div class="full form-grid" id="f-huesped-nuevo" hidden>
+          <label class="full">Nombre completo<input id="f-huesped-nombre" maxlength="150"></label>
+          <label>Documento / Identidad<input id="f-huesped-documento" maxlength="50"></label>
+          <label>Tel&eacute;fono<input id="f-huesped-telefono" type="tel" maxlength="20"></label>
+          <label class="full">Correo (opcional)<input id="f-huesped-email" type="email" maxlength="100"></label>
+        </div>
+        <label class="full">Habitación<select id="f-habitacion" required></select></label>
+        <label>Entrada (check-in)<input id="f-checkin" type="date" required></label>
+        <label>Salida (check-out)<input id="f-checkout" type="date" required></label>
+        <label>Adultos<input id="f-adultos" type="number" min="1" value="1" required></label>
+        <label>Niños<input id="f-ninos" type="number" min="0" value="0" required></label>
+        <label class="full">Estado
+          <select id="f-estado">
+            <option value="PENDIENTE">Pendiente</option>
+            <option value="CONFIRMADA">Confirmada</option>
+            <option value="COMPLETADA">Completada</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="f-resumen"></p>
+      <p class="form-error" id="f-error" role="alert"></p>
+      <div class="form-actions">
+        <button class="btn" type="button" id="f-cancelar">Cancelar</button>
+        <button class="btn btn-gold" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="dialogo-detalle">
+    <div class="dialog-form">
+      <h2 id="det-titulo">Detalle de la reserva</h2>
+      <div id="det-contenido"></div>
+      <div class="form-actions"><button class="btn" type="button" id="det-cerrar">Cerrar</button></div>
+    </div>
+  </dialog>
+  <script type="module" src="/js/admin_reservas.js"></script>
+</body>
+</html>
+
+
+
+
+

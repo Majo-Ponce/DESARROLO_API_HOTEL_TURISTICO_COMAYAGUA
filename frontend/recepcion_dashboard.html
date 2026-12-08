@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Recepci&#243;n | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-reception-page="inicio">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel reception-intro"><div class="panel-head"><div><h2>Resumen del d&#237;a</h2><p>Entradas y salidas programadas y habitaciones disponibles.</p></div><a class="btn" href="/">Ver sitio p&#250;blico</a></div></section>
+        <section class="metrics metrics-three" aria-label="Indicadores de recepci&#243;n">
+          <article class="metric"><span>Reservas activas</span><strong id="stat-active">0</strong><small>Pendientes o confirmadas</small></article>
+          <article class="metric"><span>Entradas de hoy</span><strong id="stat-arrivals">0</strong><small>Check-in programados</small></article>
+          <article class="metric"><span>Habitaciones disponibles</span><strong id="stat-available">0</strong><small>Estado operativo actual</small></article>
+        </section>
+        <section class="panel"><div class="panel-head"><div><h2>Movimientos de hoy</h2><p>Entradas y salidas que requieren seguimiento</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Reserva</th><th>Hu&#233;sped</th><th>Habitaci&#243;n</th><th>Movimiento</th><th>Estado</th></tr></thead><tbody id="day-activity-table"></tbody></table></div>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>Accesos operativos</h2></div>
+          <div class="reception-actions"><a class="btn btn-gold" href="/recepcion_reservas.html">Nueva reserva / reservas</a><a class="btn" href="/recepcion_habitaciones.html">Consultar habitaciones</a><a class="btn" href="/recepcion_huespedes.html">Registrar o buscar hu&#233;sped</a><a class="btn" href="/recepcion_consultas.html">Consultas de contacto</a><a class="btn" href="/recepcion_pagos.html">Pagos y abonos</a></div>
+        </section>
+        <footer class="reception-footer">HOTEL REAL DE NUEVA VALLADOLID &#183; COMAYAGUA</footer>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/recepcion.js"></script>
+</body>
+</html>

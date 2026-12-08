@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Pagos y abonos de recepci&#243;n | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-reception-page="pagos">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel reception-intro"><div class="panel-head"><div><h2>Pagos y abonos</h2><p>Consulta el saldo y registra pagos seg&#250;n el origen de la reserva.</p></div></div></section>
+        <section class="panel"><div class="panel-head"><h2>Consultar reserva y saldo</h2></div>
+          <form id="payment-lookup-form" class="reception-form-grid reception-availability-form"><label>ID de reserva<input id="lookup-reservation-id" type="number" min="1" required></label><button class="btn btn-gold" type="submit">Consultar</button></form>
+          <div id="balance-summary" class="reception-balance" hidden></div>
+          <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>M&#233;todo</th><th>Monto</th><th>Estado</th><th>Referencia</th></tr></thead><tbody id="payment-history"><tr><td class="empty" colspan="5">Consulta una reserva para ver sus pagos.</td></tr></tbody></table></div><p id="payment-lookup-message" class="reception-message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel"><div class="panel-head"><div><h2>Registrar cobro</h2><p>En reservas presenciales se debe cubrir el saldo completo; en Web se permiten abonos.</p></div></div>
+          <form id="payment-form" class="reception-form-grid"><label>ID de reserva<input id="pago-reserva" type="number" min="1" required></label><label>Monto (L)<input id="pago-monto" type="number" step="0.01" min="0.01" required></label><label>M&#233;todo<select id="pago-metodo" required><option value="EFECTIVO">Efectivo</option><option value="TRANSFERENCIA">Transferencia</option><option value="TARJETA">Tarjeta</option></select></label><div id="pago-tarjeta-fields" class="reception-form-group" hidden><label>Tipo<select id="pago-tipo"><option value="CREDITO">Cr&#233;dito</option><option value="DEBITO">D&#233;bito</option></select></label><label>Marca<select id="pago-marca"><option value="VISA">Visa</option><option value="MASTERCARD">Mastercard</option></select></label></div><button class="btn btn-gold" type="submit">Registrar pago</button></form><p id="payment-message" class="reception-message" role="status" aria-live="polite"></p>
+        </section>
+        <footer class="reception-footer">HOTEL REAL DE NUEVA VALLADOLID &#183; COMAYAGUA</footer>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/recepcion.js"></script>
+</body>
+</html>

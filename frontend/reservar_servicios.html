@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Agrega servicios turísticos y transporte a tu reserva.">
+  <title>Servicios adicionales | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/booking-flow.css">
+</head>
+<body class="staff-body booking-background">
+  <header class="dashboard-topbar">
+    <a class="brand" href="/">Hotel Real de Nueva Valladolid<small>Reservación Web</small></a>
+    <a class="button button-outline" href="/mis_reservas.html">Mis reservas</a>
+  </header>
+  <main class="booking-flow">
+    <section class="booking-flow-card" aria-labelledby="services-title">
+      <p class="eyebrow">Paso 3 · Servicios adicionales</p>
+      <h1 id="services-title">Personaliza tu visita</h1>
+      <p id="services-stay-summary" class="section-copy"></p>
+      <div id="booking-service-list" class="booking-service-list" aria-live="polite"></div>
+      <section id="transport-details" class="booking-transport-details" hidden aria-labelledby="transport-title">
+        <p class="eyebrow">Detalles del transporte</p>
+        <h2 id="transport-title">Coordina tu traslado</h2>
+        <div class="booking-form">
+          <label>Origen<input id="transport-origin" minlength="3" maxlength="120" placeholder="Ciudad, aeropuerto o dirección"></label>
+          <div class="form-row">
+            <label>Fecha<input id="transport-date" type="date"></label>
+            <label>Hora aproximada<input id="transport-time" type="time"></label>
+          </div>
+          <label>Tipo de traslado
+            <select id="transport-trip"><option value="IDA">Solo ida al hotel</option><option value="IDA_Y_REGRESO">Ida y regreso</option></select>
+          </label>
+          <label>Notas (opcional)<textarea id="transport-notes" rows="3" maxlength="300" placeholder="Equipaje u otra indicación"></textarea></label>
+          <p class="form-message">Destino: Hotel Real de Nueva Valladolid, Comayagua.</p>
+        </div>
+      </section>
+      <section class="booking-total-card" aria-label="Total estimado">
+        <p><span>Servicios seleccionados</span><strong id="services-subtotal">L 0.00</strong></p>
+        <p><span>Total estimado con hospedaje</span><strong id="services-grand-total">L 0.00</strong></p>
+      </section>
+      <p id="services-message" class="form-message" role="status" aria-live="polite"></p>
+      <div class="booking-actions">
+        <button class="button button-outline" id="services-back" type="button">Volver a fechas y habitación</button>
+        <button class="button" id="services-continue" type="button">Continuar al pago</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/reservar_servicios.js"></script>
+</body>
+</html>

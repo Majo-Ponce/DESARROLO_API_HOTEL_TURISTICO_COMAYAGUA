@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Hu&#233;spedes de recepci&#243;n | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-reception-page="huespedes">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel reception-intro"><div class="panel-head"><div><h2>Hu&#233;spedes</h2><p>Consulta y registra visitantes presenciales sin crear una cuenta web.</p></div></div></section>
+        <section class="panel"><div class="panel-head"><h2>Registrar hu&#233;sped presencial</h2></div>
+          <form id="guest-create-form" class="reception-form-grid"><label>Nombre completo<input name="nombre_completo" maxlength="150" minlength="2" required></label><label>Documento / identidad<input name="documento_identidad" maxlength="50" minlength="3" required></label><label>Tel&#233;fono<input name="telefono" type="tel" maxlength="20" minlength="7" required></label><label>Nacionalidad<input name="nacionalidad" value="Hondure&#241;a" maxlength="50" required></label><label>Correo opcional<input name="email" type="email" maxlength="100"></label><label>Direcci&#243;n opcional<input name="direccion" maxlength="500"></label><button class="btn btn-gold" type="submit">Guardar hu&#233;sped</button></form><p id="guest-message" class="reception-message" role="status" aria-live="polite"></p>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>Directorio de hu&#233;spedes</h2></div><div class="toolbar reception-search"><input id="guest-search" class="grow" type="search" placeholder="Buscar nombre, documento, correo o tel&#233;fono" aria-label="Buscar hu&#233;sped"><button id="guest-search-button" class="btn" type="button">Buscar</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Nombre</th><th>Documento</th><th>Nacionalidad</th><th>Tel&#233;fono</th><th>Correo</th></tr></thead><tbody id="guests-table"></tbody></table></div>
+        </section>
+        <footer class="reception-footer">HOTEL REAL DE NUEVA VALLADOLID &#183; COMAYAGUA</footer>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/recepcion.js"></script>
+</body>
+</html>

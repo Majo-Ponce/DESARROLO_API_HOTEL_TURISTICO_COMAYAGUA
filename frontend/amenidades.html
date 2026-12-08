@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Amenidades y servicios turísticos del Hotel Real de Nueva Valladolid: tours, transporte y recreación en Comayagua.">
+  <title>Servicios | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar wrap" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="Hotel Real de Nueva Valladolid, inicio">
+        <span class="brand-logo-wrap" style="width:54px;height:54px;">
+          <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+               onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+          <span class="brand-mark brand-logo-fallback">RNV</span>
+        </span>
+        <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/habitaciones.html">Habitaciones</a>
+        <a href="/amenidades.html">Servicios</a>
+        <a href="/restaurante.html">Restaurante</a>
+        <a href="/comayagua.html">Comayagua</a>
+        <a href="/explorar.html">Explorar</a>
+        <a href="/galeria.html">Galería</a>
+        <a href="/nosotros.html">Sobre Nosotros</a>
+        <a href="/contacto.html">Contacto</a>
+        <a href="/cuenta.html">Ingresar</a>
+        <a class="button button-small" href="/reservar.html">Reservar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-inner">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="breadcrumb"><a href="/">Inicio</a> / Servicios</p>
+        <p class="eyebrow">Vive tu estadía al máximo</p>
+        <h1>Servicios</h1>
+        <p class="hero-copy">Comodidades incluidas en tu estadía, más servicios adicionales que puedes agregar a tu reserva.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Incluidas en tu estadía</p><h2>Amenidades del hotel</h2></div>
+          <p>Disponibles para todos los huéspedes durante toda su visita.</p>
+        </div>
+        <div class="included-grid">
+          <article class="included-card"><span class="included-icon">🏊</span><div><h3>Piscina</h3><p>Abierta todos los días para huéspedes del hotel.</p></div></article>
+          <article class="included-card"><span class="included-icon">📶</span><div><h3>Wi-Fi gratis</h3><p>Internet inalámbrico en habitaciones y áreas comunes.</p></div></article>
+          <article class="included-card"><span class="included-icon">🅿️</span><div><h3>Estacionamiento</h3><p>Espacio seguro dentro de las instalaciones del hotel.</p></div></article>
+          <article class="included-card"><span class="included-icon">🍽️</span><div><h3>Restaurante</h3><p>Gastronomía hondureña en nuestro patio colonial.</p></div></article>
+          <article class="included-card"><span class="included-icon">❄️</span><div><h3>Aire acondicionado</h3><p>En todas las habitaciones del hotel.</p></div></article>
+          <article class="included-card"><span class="included-icon">📺</span><div><h3>TV por cable</h3><p>Canales nacionales e internacionales en tu habitación.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Para sumar a tu estadía</p><h2>Transporte, masajes y más</h2></div>
+          <p>Precios en Lempiras (HNL). Se agregan a tu reserva desde "Reservar" o desde tu cuenta de turista.</p>
+        </div>
+        <div class="amenity-grid" id="amenity-grid" aria-live="polite"><p class="loading">Cargando servicios...</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-content"><span>Hotel Real de Nueva Valladolid</span><span>Comayagua, Honduras · <span id="year"></span></span><a href="/cuenta.html">Ingresar</a><a href="/login.html">Acceso del personal</a></div></footer>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/amenidades.js"></script>
+</body>
+</html>

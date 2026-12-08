@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Revisa tu reservación y realiza el pago simulado de una sola vez.">
+  <title>Resumen y pago | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/booking-flow.css">
+</head>
+<body class="staff-body booking-background">
+  <header class="dashboard-topbar">
+    <a class="brand" href="/">Hotel Real de Nueva Valladolid<small>Reservación Web</small></a>
+    <a class="button button-outline" href="/mis_reservas.html">Mis reservas</a>
+  </header>
+  <main class="booking-flow">
+    <section id="payment-page" class="booking-flow-card" aria-labelledby="payment-title">
+      <p class="eyebrow">Paso 4 · Resumen y pago</p>
+      <h1 id="payment-title">Confirma tu estadía</h1>
+      <div id="payment-summary" aria-live="polite"></div>
+      <section class="booking-total-card" aria-label="Total a pagar">
+        <p><span>Hospedaje</span><strong id="payment-lodging">L 0.00</strong></p>
+        <p><span>Servicios adicionales</span><strong id="payment-services-total">L 0.00</strong></p>
+        <p><span>Total de un solo pago</span><strong id="payment-grand-total">L 0.00</strong></p>
+      </section>
+      <h2>Pago simulado con tarjeta</h2>
+      <p class="section-copy">No se realizará un cargo real. El número de tarjeta y el CVV solo se validan durante esta operación; no se guardan en la base de datos.</p>
+      <form id="checkout-payment-form" class="booking-form" autocomplete="off">
+        <label>Número de tarjeta
+          <input id="card-number" type="text" inputmode="numeric" autocomplete="off" maxlength="23" pattern="[0-9 ]{13,23}" required>
+        </label>
+        <div class="form-row">
+          <label>Vencimiento<input id="card-expiry" type="month" autocomplete="off" required></label>
+          <label>CVV<input id="card-cvv" type="password" inputmode="numeric" autocomplete="off" minlength="3" maxlength="3" pattern="[0-9]{3}" required></label>
+        </div>
+        <div class="form-row">
+          <label>Marca<select id="card-brand" required><option value="VISA">Visa</option><option value="MASTERCARD">Mastercard</option></select></label>
+          <label>Tipo<select id="card-type" required><option value="CREDITO">Crédito</option><option value="DEBITO">Débito</option></select></label>
+        </div>
+        <p id="payment-message" class="form-message" role="status" aria-live="polite"></p>
+        <div class="booking-actions">
+          <button class="button button-outline" id="payment-back" type="button">Volver a servicios</button>
+          <button class="button" id="payment-submit" type="submit">Confirmar reserva y pagar total</button>
+        </div>
+      </form>
+    </section>
+    <section id="checkout-receipt" class="request-receipt" hidden tabindex="-1" aria-labelledby="receipt-title" aria-live="polite">
+      <p class="eyebrow">Comprobante de pago</p>
+      <h2 id="receipt-title">Reserva confirmada y pago registrado</h2>
+      <p class="receipt-code">Referencia <strong id="receipt-reference"></strong></p>
+      <dl class="receipt-details">
+        <div><dt>Reserva</dt><dd id="receipt-reservation"></dd></div>
+        <div><dt>Estado</dt><dd id="receipt-status"></dd></div>
+        <div><dt>Tipo de habitación</dt><dd id="receipt-room"></dd></div>
+        <div><dt>Pago total</dt><dd id="receipt-amount"></dd></div>
+        <div><dt>Método</dt><dd id="receipt-method"></dd></div>
+      </dl>
+      <p class="receipt-note">Puedes consultar el detalle y el historial de pago desde tu cuenta.</p>
+      <a class="button" href="/mis_reservas.html">Ir a Mis reservas</a>
+    </section>
+  </main>
+  <script type="module" src="/js/reservar_pago.js"></script>
+</body>
+</html>

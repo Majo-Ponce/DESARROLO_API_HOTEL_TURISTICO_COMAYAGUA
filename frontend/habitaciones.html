@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Catálogo de habitaciones del Hotel Real de Nueva Valladolid en el centro histórico de Comayagua, Honduras.">
+  <title>Habitaciones | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar wrap" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="Hotel Real de Nueva Valladolid, inicio">
+        <span class="brand-logo-wrap" style="width:54px;height:54px;">
+          <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+               onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+          <span class="brand-mark brand-logo-fallback">RNV</span>
+        </span>
+        <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/habitaciones.html">Habitaciones</a>
+        <a href="/amenidades.html">Servicios</a>
+        <a href="/restaurante.html">Restaurante</a>
+        <a href="/comayagua.html">Comayagua</a>
+        <a href="/explorar.html">Explorar</a>
+        <a href="/galeria.html">Galería</a>
+        <a href="/nosotros.html">Sobre Nosotros</a>
+        <a href="/contacto.html">Contacto</a>
+        <a href="/cuenta.html">Ingresar</a>
+        <a class="button button-small" href="/reservar.html">Reservar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-inner rooms-page-hero">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="breadcrumb"><a href="/">Inicio</a> / Habitaciones</p>
+        <p class="eyebrow">Descanso con carácter colonial</p>
+        <h1>Habitaciones</h1>
+        <p class="hero-copy">Cada habitación conserva el espíritu de la Nueva Valladolid colonial, con comodidades pensadas para una estadía tranquila en el centro histórico de Comayagua.</p>
+      </div>
+    </section>
+
+    <section class="section rooms-section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Disponibilidad en tiempo real</p><h2>Elige tu habitación</h2></div>
+          <p>Precios por noche en Lempiras (HNL). Consulta disponibilidad exacta para tus fechas desde "Reservar".</p>
+        </div>
+        <div class="room-grid" id="room-grid" aria-live="polite"><p class="loading">Cargando habitaciones...</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+        <div class="img-placeholder" style="min-height:260px;"><img src="/static/img/habitaciones/habitacion-bano.jpg" alt="Baño de las habitaciones del hotel"></div>
+        <div>
+          <p class="eyebrow">Acabados cuidados</p>
+          <h2 style="font:500 clamp(26px,3vw,36px)/1.2 var(--serif);margin:10px 0 16px;">Baños cómodos y modernos</h2>
+          <p style="color:var(--muted);font-size:13px;line-height:1.9;">Cada habitación cuenta con baño privado con ducha, acabados actuales y agua caliente las 24 horas, para que tu estadía sea cómoda de principio a fin.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-content"><span>Hotel Real de Nueva Valladolid</span><span>Comayagua, Honduras · <span id="year"></span></span><a href="/cuenta.html">Ingresar</a><a href="/login.html">Acceso del personal</a></div></footer>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/habitaciones.js"></script>
+</body>
+</html>

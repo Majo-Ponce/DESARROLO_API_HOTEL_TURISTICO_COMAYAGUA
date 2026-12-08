@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Inicia sesión o crea una cuenta para reservar en el Hotel Real de Nueva Valladolid.">
+  <title>Cuenta para reservar | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/booking-flow.css">
+  <style>
+    .booking-access-card { width: min(620px, 100%); }
+    .account-tabs { display: flex; gap: 10px; margin: 20px 0 6px; }
+    .account-tabs button { flex: 1; }
+    .account-tabs button.active { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+    .booking-access-card .booking-form[hidden] { display: none; }
+  </style>
+</head>
+<body class="staff-body account-auth-page booking-background">
+  <main class="staff-shell">
+    <a class="brand staff-brand" href="/" aria-label="Hotel Real de Nueva Valladolid, inicio">
+      <span class="brand-logo-wrap" style="width:54px;height:54px;">
+        <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+             onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+        <span class="brand-mark brand-logo-fallback">HRNV</span>
+      </span>
+      <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+    </a>
+    <section class="staff-card booking-access-card" aria-labelledby="booking-access-title">
+      <p class="eyebrow">Reservación segura</p>
+      <h1 id="booking-access-title">Inicia sesión o crea tu cuenta</h1>
+      <p class="section-copy">Tu reserva y pago quedarán asociados a tu historial de turista.</p>
+      <div class="account-tabs" role="tablist" aria-label="Acceso de turista">
+        <button type="button" id="booking-login-tab" class="button button-small active" aria-pressed="true">Iniciar sesión</button>
+        <button type="button" id="booking-register-tab" class="button button-small button-outline" aria-pressed="false">Crear cuenta</button>
+      </div>
+      <form id="booking-login-form" class="booking-form">
+        <label>Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="booking-login-message" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">Iniciar sesión</button>
+      </form>
+      <form id="booking-register-form" class="booking-form" hidden>
+        <label>Nombre completo<input name="nombre_completo" minlength="2" maxlength="150" autocomplete="name" required></label>
+        <div class="form-row">
+          <label>Correo electrónico<input name="email" type="email" autocomplete="email" required></label>
+          <label>Teléfono<input name="telefono" type="tel" minlength="7" maxlength="20" autocomplete="tel" required></label>
+        </div>
+        <div class="form-row">
+          <label>Documento de identidad<input name="documento_identidad" minlength="3" maxlength="50" required></label>
+          <label>Nacionalidad<input name="nacionalidad" value="Hondureña" maxlength="50"></label>
+        </div>
+        <label>Dirección<input name="direccion" maxlength="500" autocomplete="street-address"></label>
+        <label>Contraseña<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+        <p id="booking-register-message" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">Crear cuenta y continuar</button>
+      </form>
+      <p id="booking-access-message" class="form-message" role="status" aria-live="polite"></p>
+      <a class="back-link" href="/">← Volver al sitio público</a>
+    </section>
+  </main>
+  <script type="module" src="/js/reservar.js"></script>
+</body>
+</html>

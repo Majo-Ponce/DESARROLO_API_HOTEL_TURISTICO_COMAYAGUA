@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214"><title>Reportes | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app"><aside class="sidebar" id="sidebar"></aside><div class="main">
+    <header class="topbar" id="topbar"></header><main class="content print-report-target">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Reportes operativos</h2><p>Indicadores calculados desde reservas, servicios y pagos guardados.</p></div>
+          <div class="toolbar"><button class="btn" id="btn-csv" type="button">Exportar CSV / Excel</button><button class="btn btn-gold" id="btn-imprimir" type="button">Imprimir / Guardar PDF</button></div>
+        </div>
+        <form class="toolbar" id="filtro-fechas" style="margin-top:12px">
+          <label>Desde<input id="reporte-desde" type="date" required></label>
+          <label>Hasta<input id="reporte-hasta" type="date" required></label>
+          <button class="btn" type="submit" style="align-self:end">Consultar</button>
+        </form>
+      </section>
+      <section class="metrics metrics-three" aria-label="Resumen de ocupación">
+        <article class="metric"><span>Ocupación del período</span><strong id="r-ocupacion">—</strong><small id="r-noches">Noches ocupadas</small></article>
+        <article class="metric"><span>Noches disponibles</span><strong id="r-disponibles">—</strong><small>Capacidad del inventario activo</small></article>
+        <article class="metric"><span>Ingresos pagados</span><strong id="r-cobrado">—</strong><small>Incluye pagos no anulados</small></article>
+      </section>
+      <section class="panel"><div class="panel-head"><h2>Hospedaje estimado por habitación</h2><p>Noches de reserva dentro del período × tarifa registrada.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Habitación</th><th>Tipo</th><th class="num">Ingreso estimado</th></tr></thead><tbody id="tabla-habitaciones"></tbody></table></div></section>
+      <section class="panel"><div class="panel-head"><h2>Servicios solicitados</h2><p>Consumo registrado por fecha de solicitud.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Servicio</th><th>Categoría</th><th class="num">Importe</th></tr></thead><tbody id="tabla-servicios"></tbody></table></div></section>
+      <section class="panel"><div class="panel-head"><h2>Pagos por método</h2><p>Importes agrupados por método, marca y estado.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Método</th><th>Estado</th><th>Abonos</th><th class="num">Importe</th></tr></thead><tbody id="tabla-metodos"></tbody></table></div></section>
+      <section class="panel"><div class="panel-head"><h2>Comparativa Web y Presencial</h2><p>Reservas creadas y pagos registrados por origen.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Origen</th><th>Reservas</th><th>Abonos</th><th class="num">Cobrado</th></tr></thead><tbody id="tabla-origenes"></tbody></table></div></section>
+      <section class="panel"><div class="panel-head"><h2>Reservas por estado</h2><p>Reservas creadas en el período seleccionado.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>Estado</th><th>Cantidad</th></tr></thead><tbody id="tabla-estados"></tbody></table></div></section>
+      <p class="form-error" id="reporte-error" role="alert"></p>
+    </main>
+  </div></div>
+  <script type="module" src="/js/admin_reportes.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Resumen | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="metrics" aria-label="Resumen del hotel">
+          <article class="metric"><span>Ocupación</span><strong id="m-ocupacion">—</strong><small id="m-ocupacion-detalle">Habitaciones ocupadas</small></article>
+          <article class="metric"><span>Llegadas de hoy</span><strong id="m-llegadas">—</strong><small>Check-in programados</small></article>
+          <article class="metric"><span>Reservas pendientes</span><strong id="m-pendientes">—</strong><small>Por confirmar</small></article>
+          <article class="metric"><span>Ingresos estimados</span><strong id="m-ingresos">—</strong><small>Reservas confirmadas</small></article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Reservas recientes</h2><a class="btn" href="/admin_reservas.html">Ver reservas</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Huésped</th><th>Habitación</th><th>Entrada</th><th>Salida</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody id="tabla-recientes"><tr><td class="empty" colspan="7">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Actividad de hoy</h2><p>Entradas y salidas programadas</p></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Reserva</th><th>Huésped</th><th>Habitación</th><th>Movimiento</th><th>Estado</th></tr></thead>
+              <tbody id="tabla-actividad"><tr><td class="empty" colspan="5">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>Ocupación mensual</h2><p>Noches reservadas y disponibilidad</p></div>
+            <div class="toolbar">
+              <button class="btn" id="btn-csv" type="button">Exportar CSV</button>
+              <button class="btn" id="btn-respaldo" type="button">Respaldar datos</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mes</th><th class="num">Noches reservadas</th><th class="num">Disponibles</th><th class="num">Ocupación</th></tr></thead>
+              <tbody id="tabla-ocupacion"><tr><td class="empty" colspan="4">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/admin_dashboard.js"></script>
+</body>
+</html>

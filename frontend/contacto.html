@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Contacto y ubicación del Hotel Real de Nueva Valladolid en el centro histórico de Comayagua, Honduras.">
+  <title>Contacto | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar wrap" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="Hotel Real de Nueva Valladolid, inicio">
+        <span class="brand-logo-wrap" style="width:54px;height:54px;">
+          <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+               onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+          <span class="brand-mark brand-logo-fallback">RNV</span>
+        </span>
+        <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="/">Inicio</a>
+        <a href="/habitaciones.html">Habitaciones</a>
+        <a href="/amenidades.html">Servicios</a>
+        <a href="/restaurante.html">Restaurante</a>
+        <a href="/comayagua.html">Comayagua</a>
+        <a href="/explorar.html">Explorar</a>
+        <a href="/galeria.html">Galería</a>
+        <a href="/nosotros.html">Sobre Nosotros</a>
+        <a href="/contacto.html">Contacto</a>
+        <a href="/cuenta.html">Ingresar</a>
+        <a class="button button-small" href="/reservar.html">Reservar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero-inner">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="breadcrumb"><a href="/">Inicio</a> / Contacto</p>
+        <p class="eyebrow">Estamos para ayudarte</p>
+        <h1>Contacto</h1>
+        <p class="hero-copy">Escríbenos para resolver dudas sobre tu reserva o para planear tu visita a Comayagua.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap contact-grid-page">
+        <div>
+          <p class="eyebrow">Información</p>
+          <h2>Visítanos o escríbenos</h2>
+          <div class="contact-info-list" style="margin-top:22px;">
+            <div><strong>Dirección</strong><p>Centro Histórico, Comayagua, departamento de Comayagua, Honduras</p></div>
+            <div><strong>Correo</strong><p>reservas@hotelrealnuevavalladolid.com</p></div>
+            <div><strong>Teléfono</strong><p><a href="tel:+50422220000">+504 2222-0000</a></p></div>
+            <div><strong>WhatsApp</strong><p><a href="https://wa.me/50422220000" target="_blank" rel="noopener">+504 2222-0000</a></p></div>
+            <div><strong>Horario de recepción</strong><p>Todos los días, 24 horas</p></div>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Escríbenos</p>
+          <h2>Envíanos un mensaje</h2>
+          <form id="contact-form" class="booking-form" style="margin-top:22px;">
+            <label>Nombre completo<input name="nombre_completo" minlength="2" maxlength="150" autocomplete="name" required></label>
+            <label>Correo electrónico<input name="email" type="email" maxlength="100" autocomplete="email" required></label>
+            <div class="form-row">
+              <label>Teléfono<input name="telefono" type="tel" minlength="7" maxlength="20" autocomplete="tel" required></label>
+              <label>Motivo de consulta
+                <select name="motivo" required>
+                  <option value="" selected disabled>Selecciona un motivo</option>
+                  <option value="Habitaciones y tarifas">Habitaciones y tarifas</option>
+                  <option value="Transporte">Transporte</option>
+                  <option value="Servicios adicionales">Servicios adicionales</option>
+                  <option value="Consulta general">Consulta general</option>
+                </select>
+              </label>
+            </div>
+            <label>Mensaje<textarea name="mensaje" rows="4" minlength="5" maxlength="2000" required></textarea></label>
+            <p class="form-message" id="contact-message" role="status" aria-live="polite"></p>
+            <button class="button" type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rooms-section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Ubicación</p><h2>Encuéntranos en el mapa</h2></div>
+          <p><a href="https://www.google.com/maps/dir/?api=1&destination=Centro+Hist%C3%B3rico+Comayagua+Honduras" target="_blank" rel="noopener" style="color:var(--gold-pale);font-weight:700;font-size:12px;">Abrir en Google Maps ↗</a></p>
+        </div>
+        <div class="poi-card">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="height:320px;"
+            src="https://www.google.com/maps?q=Centro+Hist%C3%B3rico+Comayagua+Honduras&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-content"><span>Hotel Real de Nueva Valladolid</span><span>Comayagua, Honduras · <span id="year"></span></span><a href="/cuenta.html">Ingresar</a><a href="/login.html">Acceso del personal</a></div></footer>
+  <script type="module" src="/js/nav.js"></script>
+  <script type="module" src="/js/contacto.js"></script>
+</body>
+</html>

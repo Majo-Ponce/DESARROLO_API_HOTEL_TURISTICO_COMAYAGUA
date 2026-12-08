@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Elige fechas y tipo de habitación para tu estadía en Comayagua.">
+  <title>Fechas y habitación | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/booking-flow.css">
+</head>
+<body class="staff-body booking-background">
+  <header class="dashboard-topbar">
+    <a class="brand" href="/">Hotel Real de Nueva Valladolid<small>Reservación Web</small></a>
+    <a class="button button-outline" href="/mis_reservas.html">Mis reservas</a>
+  </header>
+  <main class="booking-flow">
+    <section class="booking-flow-card" aria-labelledby="stay-title">
+      <p class="eyebrow">Paso 2 · Fechas y habitación</p>
+      <h1 id="stay-title">Organiza tu estadía</h1>
+      <p class="section-copy">Selecciona fechas, el tipo de habitación y la cantidad de huéspedes.</p>
+      <form id="stay-form" class="booking-form" novalidate>
+        <div class="form-row">
+          <label>Check-in<input id="stay-checkin" name="fecha_checkin" type="date" required></label>
+          <label>Check-out<input id="stay-checkout" name="fecha_checkout" type="date" required></label>
+        </div>
+        <label>Tipo de habitación disponible
+          <select id="stay-room-type" name="tipo_habitacion" required disabled>
+            <option value="">Elige fechas para consultar disponibilidad</option>
+          </select>
+        </label>
+        <div class="form-row">
+          <label>Adultos<input id="stay-adults" name="cantidad_adultos" type="number" min="1" max="10" value="1" required></label>
+          <label>Niños<input id="stay-children" name="cantidad_ninos" type="number" min="0" max="10" value="0" required></label>
+        </div>
+        <p id="stay-availability" class="form-message" role="status" aria-live="polite">Indica las fechas para consultar tipos disponibles.</p>
+        <p id="stay-message" class="form-message" role="status" aria-live="polite"></p>
+        <div class="booking-actions">
+          <button class="button" id="stay-add-services" type="button" disabled>Agregar servicios adicionales</button>
+          <button class="button button-outline" id="stay-skip-services" type="button" disabled>Continuar sin servicios adicionales / Ir al pago</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/js/reservar_estadia.js"></script>
+</body>
+</html>

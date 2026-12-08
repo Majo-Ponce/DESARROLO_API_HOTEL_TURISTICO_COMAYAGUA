@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Consultas | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-consultas-rol="administrador">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel">
+          <div class="panel-head">
+            <div><h2>Supervisión de consultas</h2><p>Consulta los mensajes recibidos y su estado de atención.</p></div>
+            <label>Filtrar por estado
+              <select id="consultas-filtro" aria-label="Filtrar consultas por estado">
+                <option value="">Todas</option>
+                <option value="PENDIENTE">Pendientes</option>
+                <option value="ATENDIDA">Atendidas</option>
+              </select>
+            </label>
+          </div>
+          <p id="consultas-mensaje" class="hint" role="status" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Nombre</th><th>Motivo</th><th>Correo</th><th>Teléfono</th><th>Mensaje</th><th>Estado</th><th>Seguimiento</th></tr></thead>
+              <tbody id="consultas-tabla"><tr><td class="empty" colspan="8">Cargando consultas…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/consultas.js"></script>
+</body>
+</html>

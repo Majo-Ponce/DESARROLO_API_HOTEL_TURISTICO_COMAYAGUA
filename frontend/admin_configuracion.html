@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214"><title>Configuración | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app"><aside class="sidebar" id="sidebar"></aside><div class="main">
+    <header class="topbar" id="topbar"></header><main class="content">
+      <section class="panel">
+        <div class="panel-head"><div><h2>Datos generales del hotel</h2><p>Información institucional y horarios para la operación diaria.</p></div></div>
+        <form class="dialog-form" id="form-configuracion" novalidate>
+          <div class="form-grid">
+            <label class="full">Nombre del hotel<input id="hotel-nombre" maxlength="150" required></label>
+            <label class="full">Ubicación<input id="hotel-ubicacion" maxlength="200" required></label>
+            <label>Teléfono de contacto<input id="hotel-telefono" maxlength="30"></label>
+            <label>Correo de contacto<input id="hotel-email" type="email" maxlength="100"></label>
+            <label>Hora de check-in<input id="hotel-checkin" type="time" required></label>
+            <label>Hora de check-out<input id="hotel-checkout" type="time" required></label>
+            <label>Impuesto simulado (%)<input id="hotel-impuesto" type="number" min="0" max="30" step="0.01" required></label>
+            <p class="hint">El impuesto es un parámetro informativo para la simulación; no se suma a saldos ni pagos existentes.</p>
+          </div>
+          <p class="form-error" id="config-error" role="alert"></p>
+          <div class="form-actions"><button class="btn btn-gold" type="submit">Guardar configuración</button></div>
+        </form>
+      </section>
+    </main>
+  </div></div>
+  <script type="module" src="/js/admin_configuracion.js"></script>
+</body>
+</html>

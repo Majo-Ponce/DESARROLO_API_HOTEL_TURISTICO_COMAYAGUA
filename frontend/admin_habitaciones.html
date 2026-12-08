@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Habitaciones | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="panel">
+          <div class="panel-head"><h2>Tipos de habitación</h2><p>Resumen de inventario y tarifas</p></div>
+          <div class="type-grid" id="tipos"><p class="loading">Cargando…</p></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Disponibilidad por fechas</h2>
+            <p>Habitaciones habilitadas y sin reservas activas en el rango</p>
+          </div>
+          <form class="toolbar" id="form-disponibilidad">
+            <label>Entrada<input type="date" id="disp-entrada" required></label>
+            <label>Salida<input type="date" id="disp-salida" required></label>
+            <button class="btn" type="submit" style="align-self:end">Consultar</button>
+          </form>
+          <div class="disp-result" id="disp-resultado" role="status" aria-live="polite" style="margin-top:10px"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Inventario de habitaciones</h2>
+            <button class="btn btn-gold" id="btn-nueva" type="button">+ Nueva habitación</button>
+          </div>
+          <div class="toolbar" style="margin-bottom:12px">
+            <input class="grow" id="buscar" type="search" placeholder="Buscar por número o tipo…" aria-label="Buscar habitación">
+            <select id="filtro-estado" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option value="DISPONIBLE">Disponible</option>
+              <option value="OCUPADA">Ocupada</option>
+              <option value="MANTENIMIENTO">Mantenimiento</option>
+            </select>
+            <label style="display:flex;align-items:center;gap:8px">Situación al <input type="date" id="fecha-situacion" style="width:auto"></label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Número</th><th>Tipo</th><th>Capacidad</th><th class="num">Precio / noche</th><th>Estado</th><th>Situación en fecha</th><th>Acciones</th></tr></thead>
+              <tbody id="tabla"><tr><td class="empty" colspan="7">Cargando…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dialogo">
+    <form class="dialog-form" id="form" novalidate>
+      <h2 id="dialogo-titulo">Nueva habitación</h2>
+      <input type="hidden" id="f-id">
+      <div class="form-grid">
+        <label>Número<input id="f-numero" maxlength="10" required placeholder="Ej. 104"></label>
+        <label>Tipo<input id="f-tipo" maxlength="50" required list="lista-tipos" placeholder="Ej. Doble, Suite"></label>
+        <datalist id="lista-tipos"></datalist>
+        <label>Precio por noche (L)<input id="f-precio" type="number" step="0.01" min="0.01" required></label>
+        <label>Capacidad (personas)<input id="f-capacidad" type="number" min="1" max="10" value="2" required></label>
+        <label class="full">Estado
+          <select id="f-estado">
+            <option value="DISPONIBLE">Disponible</option>
+            <option value="OCUPADA">Ocupada</option>
+            <option value="MANTENIMIENTO">Mantenimiento</option>
+          </select>
+        </label>
+      </div>
+      <p class="form-error" id="f-error" role="alert"></p>
+      <div class="form-actions">
+        <button class="btn" type="button" id="f-cancelar">Cancelar</button>
+        <button class="btn btn-gold" type="submit">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/js/admin_habitaciones.js"></script>
+</body>
+</html>

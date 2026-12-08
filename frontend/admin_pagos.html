@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214"><title>Pagos | Administración · Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="app"><aside class="sidebar" id="sidebar"></aside><div class="main">
+    <header class="topbar" id="topbar"></header><main class="content">
+      <section class="metrics" aria-label="Resumen de pagos">
+        <article class="metric"><span>Abonos registrados</span><strong id="m-cobrado">—</strong><small id="m-cantidad">Cargando movimientos</small></article>
+        <article class="metric"><span>Saldos por cobrar</span><strong id="m-saldo">—</strong><small>Reservas abiertas</small></article>
+        <article class="metric"><span>Abonos anulados</span><strong id="m-anulado">—</strong><small>No se incluyen en lo cobrado</small></article>
+        <article class="metric"><span>Origen presencial</span><strong id="m-presencial">—</strong><small>Abonos registrados en hotel</small></article>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Saldos pendientes</h2><p>Registra un abono para cualquier reserva abierta, también de atención presencial.</p></div></div>
+        <div class="toolbar" style="margin-bottom:12px">
+          <input class="grow" id="buscar-saldo" type="search" placeholder="Buscar reserva, huésped o habitación…" aria-label="Buscar saldo">
+          <select id="saldo-origen" aria-label="Filtrar saldos por origen"><option value="">Todos los orígenes</option><option value="WEB">Web</option><option value="PRESENCIAL">Presencial</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Reserva / Huésped</th><th>Origen</th><th>Habitación</th><th>Total</th><th>Pagado</th><th>Saldo</th><th>Acción</th></tr></thead>
+          <tbody id="tabla-saldos"><tr><td class="empty" colspan="7">Cargando…</td></tr></tbody></table></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Historial de pagos y abonos</h2><p>“Pendiente de aprobación” indica que la reserva asociada sigue en revisión; el abono permanece registrado.</p></div></div>
+        <div class="toolbar" style="margin-bottom:12px">
+          <select id="filtro-metodo" aria-label="Filtrar por método"><option value="">Todos los métodos</option><option value="EFECTIVO">Efectivo</option><option value="TRANSFERENCIA">Transferencia</option><option value="TARJETA_CREDITO">Tarjeta de crédito</option><option value="TARJETA_DEBITO">Tarjeta de débito</option></select>
+          <select id="filtro-estado" aria-label="Filtrar por estado del movimiento"><option value="">Todos los estados</option><option value="PENDIENTE">Reserva pendiente de aprobación</option><option value="PAGADO">Pagado</option><option value="ANULADO">Anulado</option></select>
+          <select id="filtro-origen" aria-label="Filtrar por origen"><option value="">Todos los orígenes</option><option value="WEB">Web</option><option value="PRESENCIAL">Presencial</option></select>
+          <label>Desde<input type="date" id="filtro-desde"></label><label>Hasta<input type="date" id="filtro-hasta"></label>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Abono</th><th>Reserva</th><th>Huésped</th><th>Origen</th><th>Método</th><th>Fecha</th><th>Estado</th><th class="num">Monto</th><th>Acciones</th></tr></thead>
+          <tbody id="tabla-pagos"><tr><td class="empty" colspan="9">Cargando…</td></tr></tbody></table></div>
+      </section>
+    </main>
+  </div></div>
+  <dialog id="dialogo-pago"><form class="dialog-form" id="form-pago" novalidate>
+    <h2>Registrar abono simulado</h2><p class="hint" id="pago-contexto"></p><input type="hidden" id="pago-id-reserva">
+    <div class="form-grid">
+      <label class="full">Monto del abono (HNL)<input id="pago-monto" type="number" min="0.01" step="0.01" required></label>
+      <label class="full">Método<select id="pago-metodo"><option value="EFECTIVO">Efectivo</option><option value="TRANSFERENCIA">Transferencia</option><option value="TARJETA">Tarjeta</option></select></label>
+      <label class="full" id="pago-tarjeta-wrap" hidden>Tipo de tarjeta<select id="pago-tipo"><option value="CREDITO">Crédito</option><option value="DEBITO">Débito</option></select><span>Marca</span><select id="pago-marca"><option value="VISA">Visa</option><option value="MASTERCARD">Mastercard</option></select></label>
+      <label class="full">Referencia (opcional)<input id="pago-referencia" maxlength="100"></label>
+    </div>
+    <p class="form-error" id="pago-error" role="alert"></p>
+    <div class="form-actions"><button class="btn" type="button" id="pago-cancelar">Cancelar</button><button class="btn btn-gold" type="submit">Guardar abono</button></div>
+  </form></dialog>
+  <dialog id="dialogo-comprobante"><section class="dialog-form print-receipt-target" id="comprobante">
+    <header class="receipt-brand"><img src="/static/img/logo-hotel.png" alt="" class="receipt-logo"><div><strong>Hotel Real de Nueva Valladolid</strong><span>Comayagua, Honduras</span></div></header>
+    <div class="receipt-approved"><span class="receipt-check" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="m13 24 7 7 15-16"/></svg></span><h2>Comprobante de abono</h2><p>Registro de pago recibido</p></div>
+    <div class="table-wrap"><table><tbody id="comprobante-datos"></tbody></table></div>
+    <div class="form-actions receipt-actions"><button class="btn" type="button" id="comprobante-cerrar">Cerrar</button><button class="btn btn-gold" type="button" id="comprobante-imprimir">Imprimir / Guardar PDF</button></div>
+  </section></dialog>
+  <script type="module" src="/js/admin_pagos.js"></script>
+</body>
+</html>

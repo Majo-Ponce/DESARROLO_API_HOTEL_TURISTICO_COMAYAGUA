@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Mi cuenta | Hotel Real de Nueva Valladolid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="staff-body account-auth-page">
+  <main class="staff-shell">
+    <a class="brand staff-brand" href="/">
+      <span class="brand-logo-wrap" style="width:54px;height:54px;">
+        <img class="brand-logo" src="/static/img/logo-hotel.png" alt="Hotel Real de Nueva Valladolid" style="max-width:100%;max-height:100%;"
+             onerror="this.closest('.brand-logo-wrap').classList.add('logo-fallback')">
+        <span class="brand-mark brand-logo-fallback">HRNV</span>
+      </span>
+      <span>Hotel Real de Nueva Valladolid<small>Comayagua · Honduras</small></span>
+    </a>
+    <section class="staff-card" style="width:min(560px,100%);">
+      <p class="eyebrow">Cuenta de turista</p>
+      <h1>Iniciar sesión</h1>
+      <p class="section-copy">Accede para consultar el historial de tus reservas, servicios y pagos.</p>
+
+      <form id="login-form" class="booking-form">
+        <label>Correo electrónico<input name="email" type="email" autocomplete="username" required></label>
+        <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-message" class="form-message" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">Ingresar</button>
+      </form>
+
+      <p class="section-copy">¿Aún no tienes cuenta? Puedes crearla durante el proceso de reserva.</p>
+      <a class="button button-outline" href="/reservar.html">Ir a Reservar</a>
+      <a class="back-link" href="/">← Volver al sitio público</a>
+    </section>
+  </main>
+  <script type="module" src="/js/cuenta.js"></script>
+</body>
+</html>
